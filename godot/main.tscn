@@ -1,0 +1,450 @@
+[gd_scene format=3 uid="uid://bo1pqjd6xc3cq"]
+
+[ext_resource type="Script" uid="uid://by8m3itq1oysf" path="res://main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://noijkif6fosl" path="res://grid_view.gd" id="2_grid"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_disabled"]
+content_margin_left = 13.0
+content_margin_top = 8.0
+content_margin_right = 13.0
+content_margin_bottom = 8.0
+bg_color = Color(0.1, 0.15, 0.21, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_hover"]
+content_margin_left = 13.0
+content_margin_top = 8.0
+content_margin_right = 13.0
+content_margin_bottom = 8.0
+bg_color = Color(0.2, 0.3, 0.39, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_button"]
+content_margin_left = 13.0
+content_margin_top = 8.0
+content_margin_right = 13.0
+content_margin_bottom = 8.0
+bg_color = Color(0.13, 0.2, 0.28, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_input"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+bg_color = Color(0.043, 0.072, 0.11, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.19, 0.3, 0.4, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_card"]
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+bg_color = Color(0.067, 0.11, 0.161, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.16, 0.24, 0.32, 1)
+corner_radius_top_left = 13
+corner_radius_top_right = 13
+corner_radius_bottom_right = 13
+corner_radius_bottom_left = 13
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_primary_hover"]
+content_margin_left = 13.0
+content_margin_top = 8.0
+content_margin_right = 13.0
+content_margin_bottom = 8.0
+bg_color = Color(0.58, 0.96, 0.87, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_primary"]
+content_margin_left = 13.0
+content_margin_top = 8.0
+content_margin_right = 13.0
+content_margin_bottom = 8.0
+bg_color = Color(0.45, 0.89, 0.79, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_meter"]
+bg_color = Color(0.12, 0.18, 0.25, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_fill"]
+bg_color = Color(0.4, 0.78, 0.7, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="SystemFont" id="SystemFont_ui"]
+font_names = PackedStringArray("Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "PingFang SC")
+
+[sub_resource type="Theme" id="Theme_lab"]
+default_font = SubResource("SystemFont_ui")
+default_font_size = 15
+Button/styles/disabled = SubResource("StyleBox_disabled")
+Button/styles/hover = SubResource("StyleBox_hover")
+Button/styles/normal = SubResource("StyleBox_button")
+Button/styles/pressed = SubResource("StyleBox_hover")
+Heading/base_type = &"Label"
+Heading/font_sizes/font_size = 20
+Label/colors/font_color = Color(0.91, 0.95, 0.99, 1)
+LineEdit/styles/normal = SubResource("StyleBox_input")
+LineEdit/styles/read_only = SubResource("StyleBox_input")
+Muted/base_type = &"Label"
+Muted/colors/font_color = Color(0.64, 0.72, 0.8, 1)
+Muted/font_sizes/font_size = 13
+OptionButton/constants/arrow_margin = 10
+OptionButton/styles/disabled = SubResource("StyleBox_disabled")
+OptionButton/styles/hover = SubResource("StyleBox_hover")
+OptionButton/styles/normal = SubResource("StyleBox_button")
+OptionButton/styles/pressed = SubResource("StyleBox_hover")
+PanelContainer/styles/panel = SubResource("StyleBox_card")
+PopupMenu/constants/v_separation = 12
+PopupMenu/styles/hover = SubResource("StyleBox_hover")
+PopupMenu/styles/panel = SubResource("StyleBox_card")
+Primary/base_type = &"Button"
+Primary/colors/font_color = Color(0.044, 0.155, 0.16, 1)
+Primary/colors/font_hover_color = Color(0.044, 0.155, 0.16, 1)
+Primary/colors/font_pressed_color = Color(0.044, 0.155, 0.16, 1)
+Primary/styles/hover = SubResource("StyleBox_primary_hover")
+Primary/styles/normal = SubResource("StyleBox_primary")
+Primary/styles/pressed = SubResource("StyleBox_primary_hover")
+ProgressBar/styles/background = SubResource("StyleBox_meter")
+ProgressBar/styles/fill = SubResource("StyleBox_fill")
+
+[node name="MindGrid" type="Control" unique_id=1435999844]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_lab")
+script = ExtResource("1_main")
+
+[node name="Background" type="ColorRect" parent="." unique_id=283033200]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.043, 0.067, 0.102, 1)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1029634426]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 21
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 14
+
+[node name="Layout" type="VBoxContainer" parent="Margin" unique_id=1794976590]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="HBoxContainer" parent="Margin/Layout" unique_id=1401794957]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Identity" type="VBoxContainer" parent="Margin/Layout/Header" unique_id=284296574]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="Title" type="Label" parent="Margin/Layout/Header/Identity" unique_id=1613928635]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "MindGrid RL"
+
+[node name="Subtitle" type="Label" parent="Margin/Layout/Header/Identity" unique_id=897071684]
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "MiniGrid 实时演示"
+
+[node name="Connection" type="Label" parent="Margin/Layout/Header" unique_id=889491384]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "连接 Python…"
+
+[node name="Retry" type="Button" parent="Margin/Layout/Header" unique_id=262646374]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+text = "重连"
+
+[node name="Toolbar" type="PanelContainer" parent="Margin/Layout" unique_id=448645143]
+layout_mode = 2
+
+[node name="Controls" type="HBoxContainer" parent="Margin/Layout/Toolbar" unique_id=2107328869]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MapLabel" type="Label" parent="Margin/Layout/Toolbar/Controls" unique_id=266912249]
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "地图"
+
+[node name="MapSelect" type="OptionButton" parent="Margin/Layout/Toolbar/Controls" unique_id=1456823798]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(222, 38)
+layout_mode = 2
+tooltip_text = "切换地图会开始新回合。"
+fit_to_longest_item = false
+
+[node name="PolicyLabel" type="Label" parent="Margin/Layout/Toolbar/Controls" unique_id=2127099887]
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "智能体"
+
+[node name="PolicySelect" type="OptionButton" parent="Margin/Layout/Toolbar/Controls" unique_id=2104462894]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 38)
+layout_mode = 2
+tooltip_text = "切换智能体会开始新回合。"
+text_overrun_behavior = 3
+fit_to_longest_item = false
+
+[node name="SeedLabel" type="Label" parent="Margin/Layout/Toolbar/Controls" unique_id=1696069221]
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "种子"
+
+[node name="SeedInput" type="LineEdit" parent="Margin/Layout/Toolbar/Controls" unique_id=908098433]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(105, 36)
+layout_mode = 2
+tooltip_text = "改变种子后按回车或点击重置。"
+placeholder_text = "42"
+
+[node name="Reset" type="Button" parent="Margin/Layout/Toolbar/Controls" unique_id=1967161891]
+unique_name_in_owner = true
+layout_mode = 2
+text = "重置"
+
+[node name="Spacer" type="Control" parent="Margin/Layout/Toolbar/Controls" unique_id=345132677]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="SpeedLabel" type="Label" parent="Margin/Layout/Toolbar/Controls" unique_id=1268239375]
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "速度"
+
+[node name="SpeedSelect" type="OptionButton" parent="Margin/Layout/Toolbar/Controls" unique_id=252289506]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(108, 36)
+layout_mode = 2
+
+[node name="Step" type="Button" parent="Margin/Layout/Toolbar/Controls" unique_id=1218299308]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(68, 0)
+layout_mode = 2
+text = "单步"
+
+[node name="Auto" type="Button" parent="Margin/Layout/Toolbar/Controls" unique_id=1497907678]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(94, 0)
+layout_mode = 2
+theme_type_variation = &"Primary"
+text = "开始自动"
+
+[node name="Panels" type="HBoxContainer" parent="Margin/Layout" unique_id=1406669604]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="WorldCard" type="PanelContainer" parent="Margin/Layout/Panels" unique_id=553988204]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.68
+
+[node name="WorldBody" type="VBoxContainer" parent="Margin/Layout/Panels/WorldCard" unique_id=585259248]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="WorldTitleRow" type="HBoxContainer" parent="Margin/Layout/Panels/WorldCard/WorldBody" unique_id=130896758]
+layout_mode = 2
+
+[node name="WorldTitle" type="Label" parent="Margin/Layout/Panels/WorldCard/WorldBody/WorldTitleRow" unique_id=1305458282]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Heading"
+text = "全局地图"
+
+[node name="MapSize" type="Label" parent="Margin/Layout/Panels/WorldCard/WorldBody/WorldTitleRow" unique_id=872732195]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "—"
+
+[node name="Mission" type="Label" parent="Margin/Layout/Panels/WorldCard/WorldBody" unique_id=1972802598]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "等待 Python 返回任务"
+
+[node name="WorldView" type="Control" parent="Margin/Layout/Panels/WorldCard/WorldBody" unique_id=833909758]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(330, 315)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("2_grid")
+
+[node name="Legend" type="RichTextLabel" parent="Margin/Layout/Panels/WorldCard/WorldBody" unique_id=263744370]
+layout_mode = 2
+mouse_filter = 2
+bbcode_enabled = true
+text = "[font_size=13][color=#758da7]■[/color] 墙    [color=#ce9760]▣[/color] 门    [color=#ffd477]●[/color] 钥匙    [color=#80d89d]◆[/color] 目标    [color=#539cae]━[/color] 移动轨迹[/font_size]"
+fit_content = true
+scroll_active = false
+
+[node name="Inspector" type="VBoxContainer" parent="Margin/Layout/Panels" unique_id=543139406]
+custom_minimum_size = Vector2(331, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="LocalCard" type="PanelContainer" parent="Margin/Layout/Panels/Inspector" unique_id=725337559]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LocalBody" type="VBoxContainer" parent="Margin/Layout/Panels/Inspector/LocalCard" unique_id=2051166532]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="LocalTitle" type="Label" parent="Margin/Layout/Panels/Inspector/LocalCard/LocalBody" unique_id=1205553247]
+layout_mode = 2
+theme_type_variation = &"Heading"
+text = "局部观测"
+
+[node name="LocalView" type="Control" parent="Margin/Layout/Panels/Inspector/LocalCard/LocalBody" unique_id=759081553]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 185)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("2_grid")
+local_view = true
+
+[node name="ViewHint" type="Label" parent="Margin/Layout/Panels/Inspector/LocalCard/LocalBody" unique_id=90829695]
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "7 × 7 · 朝前为上方 · 暗格不可见"
+horizontal_alignment = 1
+
+[node name="StatsCard" type="PanelContainer" parent="Margin/Layout/Panels/Inspector" unique_id=1942813547]
+layout_mode = 2
+
+[node name="Stats" type="VBoxContainer" parent="Margin/Layout/Panels/Inspector/StatsCard" unique_id=1781469221]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="EpisodeRow" type="HBoxContainer" parent="Margin/Layout/Panels/Inspector/StatsCard/Stats" unique_id=101288341]
+layout_mode = 2
+
+[node name="EpisodeTitle" type="Label" parent="Margin/Layout/Panels/Inspector/StatsCard/Stats/EpisodeRow" unique_id=156099179]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Heading"
+text = "回合"
+
+[node name="Outcome" type="Label" parent="Margin/Layout/Panels/Inspector/StatsCard/Stats/EpisodeRow" unique_id=80963054]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "等待连接"
+
+[node name="StepRow" type="HBoxContainer" parent="Margin/Layout/Panels/Inspector/StatsCard/Stats" unique_id=1314117269]
+layout_mode = 2
+
+[node name="StepCaption" type="Label" parent="Margin/Layout/Panels/Inspector/StatsCard/Stats/StepRow" unique_id=718651529]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Muted"
+text = "步数"
+
+[node name="StepValue" type="Label" parent="Margin/Layout/Panels/Inspector/StatsCard/Stats/StepRow" unique_id=671834001]
+unique_name_in_owner = true
+layout_mode = 2
+text = "—"
+
+[node name="Progress" type="ProgressBar" parent="Margin/Layout/Panels/Inspector/StatsCard/Stats" unique_id=2065206347]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+show_percentage = false
+
+[node name="ActionRow" type="HBoxContainer" parent="Margin/Layout/Panels/Inspector/StatsCard/Stats" unique_id=1415780866]
+layout_mode = 2
+
+[node name="ActionCaption" type="Label" parent="Margin/Layout/Panels/Inspector/StatsCard/Stats/ActionRow" unique_id=214415783]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Muted"
+text = "动作"
+
+[node name="ActionValue" type="Label" parent="Margin/Layout/Panels/Inspector/StatsCard/Stats/ActionRow" unique_id=1574883040]
+unique_name_in_owner = true
+layout_mode = 2
+text = "—"
+
+[node name="RewardValue" type="Label" parent="Margin/Layout/Panels/Inspector/StatsCard/Stats" unique_id=2124320773]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "本步 —  ·  累计 —"
+
+[node name="DoorValue" type="Label" parent="Margin/Layout/Panels/Inspector/StatsCard/Stats" unique_id=1988232929]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "—"
+
+[node name="Notice" type="Label" parent="Margin/Layout" unique_id=352612309]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+theme_type_variation = &"Muted"
+theme_override_colors/font_color = Color(0.96, 0.71, 0.49, 1)
+
+[node name="Request" type="HTTPRequest" parent="." unique_id=764911136]
+body_size_limit = 65536
+timeout = 2.0
+
+[node name="Playback" type="Timer" parent="." unique_id=1650181169]
