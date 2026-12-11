@@ -1,0 +1,24 @@
+/.venv/
+/.python/
+/.cache/
+/.idea/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/godot/.godot/
+
+/checkpoints/*
+!/checkpoints/demo/
+/experiments/
+/xperiments/
+/data/
+
+/docs/*
+!/docs/DQN 参数调整指南.md
+!/docs/PPO 参数调整指南.md
+!/docs/文档展示素材/
+/docs/文档展示素材/*
+!/docs/文档展示素材/game_showing.png
+/课题清单.txt
+/scripts/report_figures.py
+/tests/test_report_figures.py
